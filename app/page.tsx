@@ -538,34 +538,73 @@ export default function OTPVerificationPage() {
   )
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-background via-background to-muted/30 flex items-center justify-center p-4">
-      {/* Background decoration */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/4 -left-20 h-72 w-72 rounded-full bg-primary/5 blur-3xl" />
-        <div className="absolute bottom-1/4 -right-20 h-72 w-72 rounded-full bg-primary/5 blur-3xl" />
+   <main className="relative min-h-screen flex items-center justify-center p-5 sm:p-6 lg:p-8 overflow-hidden">
+
+  {/* Background Video */}
+  <video
+    className="absolute top-0 left-0 w-full h-full object-cover"
+    src="/video.mp4" // replace with your video path
+    autoPlay
+    loop
+    muted
+  />
+
+  {/* Gradient Overlay + Animated Orbs */}
+  <div className="absolute inset-0 pointer-events-none overflow-hidden">
+    {/* Gradient overlay */}
+    <div className="absolute inset-0 bg-gradient-to-br from-white-50 via-white to-slate-100/80 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950"></div>
+
+    {/* Animated background orbs */}
+    <div className="absolute -top-20 -left-20 sm:-top-32 sm:-left-32 w-64 h-64 sm:w-96 sm:h-96 bg-indigo-500/6 dark:bg-indigo-600/8 rounded-full blur-3xl animate-pulse-slow" />
+    <div className="absolute -bottom-20 -right-20 sm:-bottom-32 sm:-right-32 w-64 h-64 sm:w-96 sm:h-96 bg-violet-500/6 dark:bg-violet-600/8 rounded-full blur-3xl animate-pulse-slow delay-1500" />
+    <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_70%,rgba(99,102,241,0.04),transparent_50%)] dark:bg-[radial-gradient(circle_at_30%_70%,rgba(99,102,241,0.06),transparent_50%)]" />
+  </div>
+
+  {/* Content wrapper */}
+  <div className="relative w-full max-w-md md:max-w-lg space-y-8 sm:space-y-10 z-10">
+    {/* Top brand / step indicator */}
+    <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+      <div className="flex items-center gap-2.5"></div>
+
+      {/* Step progress dots */}
+      <div className="flex gap-2">
+        <div className={`h-2.5 w-10 rounded-full transition-all duration-500 ${
+          step === "phone" ? "bg-primary shadow-sm shadow-primary/30" :
+          step === "otp" || step === "success" ? "bg-primary/40" : "bg-muted"
+        }`} />
+        <div className={`h-2.5 w-10 rounded-full transition-all duration-500 ${
+          step === "otp" ? "bg-primary shadow-sm shadow-primary/30" :
+          step === "success" ? "bg-primary/40" : "bg-muted"
+        }`} />
+        <div className={`h-2.5 w-10 rounded-full transition-all duration-500 ${
+          step === "success" ? "bg-primary shadow-sm shadow-primary/30" : "bg-muted"
+        }`} />
       </div>
+    </div>
 
-      {/* Main content */}
-      <div className="relative w-full max-w-md">
-        {/* Logo/Brand */}
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center gap-2 mb-2">
-            
-           
-          </div>
-         
-        </div>
+    {/* Card container */}
+    <div className={`
+      rounded-2xl border border-border/60 bg-card/80 backdrop-blur-xl
+      shadow-xl shadow-black/5 dark:shadow-black/30
+      transition-all duration-300
+      ${step === "success" ? "scale-[1.02] shadow-2xl shadow-green-500/10" : ""}
+    `}>
+      {step === "phone" && renderPhoneStep()}
+      {step === "otp" && renderOTPStep()}
+      {step === "success" && renderSuccessStep()}
+    </div>
 
-        {/* Step Content */}
-        {step === "phone" && renderPhoneStep()}
-        {step === "otp" && renderOTPStep()}
-        {step === "success" && renderSuccessStep()}
+    {/* Footer */}
+    <div className="text-center space-y-1.5">
+      <p className="text-xs text-muted-foreground/80 font-medium">
+        Secured with end-to-end encryption
+      </p>
+      <p className="text-xs text-muted-foreground/60">
+        Powered by <span className="text-primary/80">Axoraweb Solutions</span>
+      </p>
+    </div>
+  </div>
 
-        {/* Footer */}
-        <p className="text-center text-xs text-muted-foreground mt-8">
-          Powered by Axoraweb solutions security
-        </p>
-      </div>
-    </main>
+</main>
   )
 }
