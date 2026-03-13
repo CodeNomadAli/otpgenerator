@@ -7,26 +7,9 @@ const _geist = Geist({ subsets: ["latin"] });
 const _geistMono = Geist_Mono({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: 'VIP Access - Secure Phone Verification',
-  description: 'VIP-level OTP verification system with secure phone authentication powered by SMSChef',
-  generator: 'v0.app',
-  icons: {
-    icon: [
-      {
-        url: '/icon-light-32x32.png',
-        media: '(prefers-color-scheme: light)',
-      },
-      {
-        url: '/icon-dark-32x32.png',
-        media: '(prefers-color-scheme: dark)',
-      },
-      {
-        url: '/icon.svg',
-        type: 'image/svg+xml',
-      },
-    ],
-    apple: '/apple-icon.png',
-  },
+  title: ' Phone number Verification',
+  description: 'OTP verification system with secure phone authentication powered by axoraweb solutions',
+  generator: 'Axoraweb solutions',
 }
 
 export default function RootLayout({
